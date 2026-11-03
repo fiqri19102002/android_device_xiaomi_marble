@@ -1100,6 +1100,9 @@ vendor/lib64/libhdr_tm.so|f646ac9a8902bde6607bdeb486d6eb4c681f8793
 vendor/lib64/libhdrdynamic.so|48b912d98089807b49d451163651dcb658008475
 vendor/lib64/libhdrdynamicootf.so|857a8d1908524590f0de56bf2e1ba1e287272e6c
 
+# Display HWC - from ingot-user 14 UKQ1.240227.165 release-keys
+vendor/lib64/libbacklight-calib.so|a5990fa87932196f9e2c38b2ec85786daa6b3a9c
+
 # Display HWC - from PDX257 ELBE-1.1.0-REL-260522-1202
 vendor/bin/qdcmss|f2fdf88062d728dba6a8dd1555f5dc00d9fa5dac
 vendor/etc/init/qdcmss.rc|53d78d686678c4f923a9ec4ace7d4d3575b13788
