@@ -15,4 +15,9 @@ class RawLightNotifier : public SensorNotifier {
 
   protected:
     void notify();
+
+  private:
+    struct Callback;
+    sp<Callback> mCallback;
+    bool mReady = false;
 };

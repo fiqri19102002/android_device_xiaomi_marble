@@ -21,16 +21,24 @@ cc_binary {
         "notifiers/NonUiNotifier.cpp",
         "notifiers/RawLightNotifier.cpp",
         "SensorNotifier.cpp",
+        "udals/Capture.cpp",
+        "udals/Compensation.cpp",
         "utils/SensorNotifierUtils.cpp",
         "utils/SscCalApiWrapper.cpp",
     ],
 
     shared_libs: [
-        "libbase",
-        "libhidlbase",
-        "libutils",
         "android.frameworks.sensorservice@1.0",
+        "libbase",
+        "libbinder_ndk",
+        "libhidlbase",
+        "libjsoncpp",
+        "libnativewindow",
+        "libutils",
+        "vendor.qti.hardware.display.config-V7-ndk",
     ],
+
+    static_libs: ["libaidlcommonsupport"],
 
     header_libs: [
         "generated_kernel_headers",

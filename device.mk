@@ -360,6 +360,9 @@ PRODUCT_PACKAGES += \
     sensor-notifier
 
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/udals-model.json:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/udals-model.json
+
+PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_ukee/android.hardware.sensor.accelerometer.xml \
     frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_ukee/android.hardware.sensor.compass.xml \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/sku_ukee/android.hardware.sensor.gyroscope.xml \
