@@ -10,7 +10,7 @@ vendor/etc/acdbdata/nn_ns_models/fai__2.7.20_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.7.2_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_1.36_enpu2.pmd
 
-# ADSP - from PDX257 ELBE-1.1.0-REL-260522-1202
+# ADSP - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/adsprpcd|1d209eb778ea00b5224bece714bcb6ee1070fd7c
 vendor/etc/init/vendor.qti.adsprpc-guestos-service.rc|3a330390ac3602715081328839b8c7081d50fc71
 vendor/lib64/libadsp_default_listener.so|514c1b0b9d7db944427d4a3e9845d62dfbcb477c
@@ -110,14 +110,14 @@ vendor/lib64/libcapiv2svarnnvendor.so|b044ca4333afff15a5ecf3a7d04d8b9f4a7932d8
 vendor/lib64/libcapiv2uvvendor.so|5622bfe438265a926f87fb4e04f2af603ff80548
 vendor/lib64/liblistensoundmodel2vendor.so|5da2dd0c654427c1ad347de2212e0d25bfb4cf32
 
-# Audio - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Audio - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/etc/models/acd/event.eai|9bf278d152e0c722ab9bcb11c19568c5ae3212c5
 vendor/etc/models/acd/music.eai|4eeea06fd59b0a600216c62241a313efe92df7fc
 vendor/etc/models/acd/speech.eai|aff5a8f19d803478415eb65c52249950fd0a2fae
 vendor/lib64/libadm.so|01dd47a5781d510404626a4b7b7447916ef0f82f
 vendor/lib64/libaudio_log_utils.so|1d75484064a6d1afaa4bf5d435342d8a04c7d471
 vendor/lib64/liblistensoundmodelaidl.so|50503c39fc351f9ad66ba68c54de59a30642339c
-vendor/lib64/libmcs.so|a4b5525bdf3bc3edde7747ba11f6629043352eed
+vendor/lib64/libmcs.so|d0ee6b44f2621d0be7b5c63173348cdbc68d92dc
 vendor/lib64/libpal_net_if.so|68613cea56dc04aaf260b2c2f3489aec15fac214
 vendor/lib64/libqtigefar.so|c36c9aa952d6909d90bbbcc6df3493b9068c55fa
 vendor/lib64/vendor.qti.hardware.ListenSoundModelAidl-V1-ndk.so|fd33609cc0b001db44e0b0f21e310497e95e4e98
@@ -848,14 +848,14 @@ vendor/lib64/vendor.xiaomi.hardware.campostproc@1.0-service-impl.so
 vendor/lib64/vendor.xiaomi.hardware.campostproc@1.0.so
 vendor/lib64/vendor.xiaomi.hardware.quickcamera@1.0.so
 
-# Camera - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Camera - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/hw/vendor.qti.camera.provider-service_64|f2566187feed4d735b9350aeb7290ad467359116
 vendor/etc/init/vendor.qti.camera.provider-service_64.rc|a4cec1edb4312381e19f8d7246cd4727c5bbe935
 vendor/etc/vintf/manifest/vendor.qti.camera.postproc-impl.xml|c5bf529645adf309ee12eca0e8fa4a8306afcfbe
 vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml|a9c4f3de3f7d8b0841d75e2d1940dd5503c36892
-vendor/lib64/camx.device-impl.so|69596cb9d17b19d702f10f5f221c3c4fc12bd8bf
+vendor/lib64/camx.device-impl.so|3fe21ab627c6edcde507e1fd67f4c32aba800c8b
 vendor/lib64/camx.provider-impl.so|3cbbb02ad6beb46bf43652efdae3801075d8b0f3
-vendor/lib64/libcamximageformatutils.so|1748a050feb507842325d954be3a64fee28cb0a0|c39823bc128cc0db1c66dee8a568bd530872ed2a
+vendor/lib64/libcamximageformatutils.so|d8612e5d346fe2c91b5459285378d14cb7cb4774|0711ed2feed67ac65de62fb78a307c797d13fb58
 vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so|ec6a5b4e52dceded09199458139217b3c60109c7|fa3b5cece33bd1bfa8cde742c4cc7b481b50723e
 
 # Camera firmware
@@ -907,7 +907,7 @@ vendor/lib64/camera/com.qti.tuned.marble_ofilm_ov64b40_wide_i.bin
 vendor/lib64/camera/com.qti.tuned.marble_sunny_s5k3p9sp04_front_i.bin
 vendor/lib64/hw/com.qti.chi.override.so
 
-# CDSP - from PDX257 ELBE-1.1.0-REL-260522-1202
+# CDSP - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/cdsprpcd|d4a649fdee9a2384da1599fc1eb33708aa174f59
 vendor/etc/init/vendor.qti.cdsprpc-service.rc|842f4411746605c370f6bae57df6f9c1a276d51a
 vendor/lib64/libcdsp_default_listener.so|ca7b1060c0bdfd05c20de81495074dc6e89ca270
@@ -1070,7 +1070,7 @@ vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service|a807136ded7a
 vendor/etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc|4ede0250585a44b01d351bbc301d7a13cc3d783d
 vendor/lib64/hw/vendor.qti.hardware.capabilityconfigstore@1.0-impl.so|bc171be67c06394beb760eb41290e137c63a0486
 
-# Data - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Data - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/shsusrd|ab22c3e3c0c0155064e1cb23df5c24952ce9b70a
 vendor/etc/init/shsusrd.rc|22ff980a8daaf62fd091485541a4c8c10fdeb4a9
 vendor/lib64/libshsc.so|4ab216b4ed1473da5e9f767adebdede85e01814e
@@ -1092,7 +1092,7 @@ vendor/etc/display/qdcm_calib_data_xiaomi_36_0d_0b_video_mode_dsc_dsi_panel.json
 # Display HDR - from ingot-user 14 UKQ1.240227.165 release-keys
 vendor/lib64/libgame_enhance.so|4432e47d990e98edb141becc345a92d03df26bf4
 
-# Display HDR - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Display HDR - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/lib64/libhdr_stub.so|abd6e114d700359075ed25bfd36ef5efb42f8e15
 vendor/lib64/libhdr_tm.so|f646ac9a8902bde6607bdeb486d6eb4c681f8793
 
@@ -1103,7 +1103,7 @@ vendor/lib64/libhdrdynamicootf.so|857a8d1908524590f0de56bf2e1ba1e287272e6c
 # Display HWC - from ingot-user 14 UKQ1.240227.165 release-keys
 vendor/lib64/libbacklight-calib.so|a5990fa87932196f9e2c38b2ec85786daa6b3a9c
 
-# Display HWC - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Display HWC - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/qdcmss|f2fdf88062d728dba6a8dd1555f5dc00d9fa5dac
 vendor/etc/init/qdcmss.rc|53d78d686678c4f923a9ec4ace7d4d3575b13788
 vendor/lib64/libdigital-dimming.so|b71804db676b9a35d07dd119caa2efb3715ae825
@@ -1115,7 +1115,7 @@ vendor/lib64/libqdcm-mode-parser.so|531f1e420c063693fec17e705e71faa9a9b9a281
 vendor/lib64/libsnapdragoncolor-manager.so|b3b6ca13c5ba5bd25692c4e56a1ce06bd0468798|1b86dd393f6a44b8706e8de371a18e6cc8f68e6c
 vendor/lib64/libsnapdragoncolor-qdcm.so|d43faa4aafe8b18afc37ee397473f92404959f84
 
-# Display postprocessing - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Display postprocessing - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/hw/vendor.qti.hardware.display.color-service|489a61cd172ba61f9df33da073483f62e556b4bc
 vendor/bin/ppd|a7e731c5ffeeab89ea637ad0676aa4e78a146b78
 vendor/etc/init/vendor.qti.hardware.display.color-service.rc|3184edb3f185e2a9e42bf610200ebac1f4e87d8f
@@ -1134,7 +1134,7 @@ vendor/etc/display/DPU8__.xml|2360038d60e9dff36d7f14a59a25da74bac1abe4|959399651
 vendor/etc/display/advanced_sf_offsets.xml|29b6b0554d6393a8be90f52fce010946abd38d52
 vendor/etc/display/thermallevel_to_fps.xml|bc38035c8f41308fc25cc30969fbbf16ab86c43f
 
-# Display SDM - from PDX257 ELBE-1.1.0-REL-260522-1202
+# Display SDM - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/lib64/libdisplayqos.so|efd8df7eb08e496a474e9cc10e7fe68a3176880d|f343cea67a30e7417e26d6e7048ca5bcf1c0e839
 vendor/lib64/libdisplayskuutils.so|c1fa7912f6b45ad24a7cd15a65d96b2f2c9bbe27
 vendor/lib64/libintervmipc.so|d19fa046b1415149c6d030af348716a8a7312b3c
@@ -1204,10 +1204,10 @@ vendor/lib64/libspl.so|ea975dcabe9896a1827f0db2969ed9a257572849
 vendor/lib64/libssd.so|931512da26fdca5674975a250c6c5d2b7f1d1be8
 vendor/lib64/vendor.qti.hardware.qseecom@1.0.so|c8ea02b00e97627924cd27f6338390319d269136
 
-# DRM - from PDX257 ELBE-1.1.0-REL-260522-1202
+# DRM - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/lib64/libminkdescriptor.so|29051d50c80caa4e97184a6a9b4beecbfec2d5a2
 
-# DSP - from PDX257 ELBE-1.1.0-REL-260522-1202
+# DSP - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/dspservice|400c1e82a56552d60ec5cbc2f5f0950fcee516cf
 vendor/etc/init/vendor.qti.hardware.dsp-service.rc|8cf97beaec8309796cf3003aed6e52baa42cc8ba
 vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy|cacb134fab84cb55f607fcff11b80481e2a8114d
@@ -1278,27 +1278,27 @@ vendor/lib64/vendor.qti.gnss-V3-ndk.so|76c929bab907bb879b27bdcc876863071d10aa29
 vendor/lib64/vendor.qti.gnss-V5-ndk.so|4854ea8bf89c800f72ee9d7d25fc94c61d2bff4f
 vendor/lib64/vendor.qti.gnss-service.so|f27f0dbdd9f638ea9207ad05933b1c42e7e6a922
 
-# Graphics (Adreno) - from PDX257 ELBE-1.1.0-REL-260522-1202
-vendor/lib64/egl/eglSubDriverAndroid.so|3b70b92cf828480775101dfc993d08bd018d8412
-vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|a44655e15e899863e86cb780f9be19d578ee5dd7
+# Graphics (Adreno) - from PDX268 ELBE2-1.1.0-REL-260915-1703
+vendor/lib64/egl/eglSubDriverAndroid.so|3259cef7915c9ca5cb3ae8ee394aef342da52ebd
+vendor/lib64/egl/libEGL_adreno.so;SYMLINK=vendor/lib64/libEGL_adreno.so|4b455fe4aac4744015efb7bdd5b7b57665d44060
 vendor/lib64/egl/libGLESv1_CM_adreno.so|b90dccd16cba0ea30386e7320d5a3614a4da01e7
-vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|b2b5ad05df0d13f9021f26a8563a98ea70d231d1
-vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so|b3110b3112aab3e19c80d911c582549b8e2bca94
+vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|b2228ba8e38fff3c1672169d73e68a001bc9ed4c
+vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so|f71a55f967d2058b02eaf816a5e1f977f1b0ade8
 vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|30dff441ef818843588260a973793198b656859c
-vendor/lib64/egl/libq3dtools_esx.so|42c29c61550c0a8457a792ac302a0b856ab86fe3
-vendor/lib64/libCB.so|422cfcff3da2aad8ae8489a8e096232e9fe1246d
+vendor/lib64/egl/libq3dtools_esx.so|cd4f1614ca84f69d18b47b0e6700d144817649c3
+vendor/lib64/libCB.so|9e517d1c738139781b75c3e815737a054f54d508
 vendor/lib64/libOpenCL.so|8dfb387e215706c692884bbcd5e1b14cc83e4b5f
 vendor/lib64/libOpenCL_adreno.so|05d6e9bc0b4b52f20af05752e4bb7a6b64410563
-vendor/lib64/libadreno_app_profiles.so|9765f1262a5d59438861af88b7355d540873530b
-vendor/lib64/libadreno_compiler_cl.so|73c2e5265e20dcdbb6dd133de38929af4d40b680
-vendor/lib64/libadreno_utils.so|ef22929775749f945982dabf374cc143a468de90
-vendor/lib64/libgpudataproducer.so|615212b2bfaf035655a2d97ae6d3358d9353eac8
-vendor/lib64/libgsl.so|90d1ed8d0a461c1458bf5f068d018ff2fe2ca164
-vendor/lib64/libkcl.so|66004abc7e025348d080301694d2d5821028f0ed
-vendor/lib64/libkernelmanager.so|1b084e58741569f2ec7cb76bd58d0248ad4aa225
-vendor/lib64/libllvm-glnext.so|419527802ac78bb058a10a76022c2e9508562b2c
-vendor/lib64/libllvm-qcom.so|76ce4cf0044d782150a6838f39806a734c27b75f
-vendor/lib64/libllvm-qgl.so|a4a57682c1463b2ee1c296b20f9938ebc83360fe
+vendor/lib64/libadreno_app_profiles.so|d1935170aa8d3b734df994ae5f933722f239f8d0
+vendor/lib64/libadreno_compiler_cl.so|b3e4011d60a78c4078a16a2e064c59064ebb4d94
+vendor/lib64/libadreno_utils.so|9347f1174b1963ccfe21d8c679c52e7b462eca7f
+vendor/lib64/libgpudataproducer.so|003f5ad15ec3e1ad015d181b2f12736878c65507
+vendor/lib64/libgsl.so|a6fc5f72156560c0f0638ad7b06404eff671f306
+vendor/lib64/libkcl.so|9528877155984e14128e9daf58a0515307a3eba0
+vendor/lib64/libkernelmanager.so|a9825b038720adef27d6072a89e5c8424dcec499
+vendor/lib64/libllvm-glnext.so|45d6b85606f56d59d3320748409f98fd1d324a08
+vendor/lib64/libllvm-qcom.so|69b8dbdca25440a1ad371befc9458535a5c85d52
+vendor/lib64/libllvm-qgl.so|5ed354f006321f5199f24fbd2e821a9a3a2e45b4
 
 # Graphics (Adreno firmware) - from linux-firmware 20261019
 vendor/firmware/a730_sqe.fw|920d6db39c8852be3a898d782b58378a39629ec6
@@ -1312,8 +1312,8 @@ vendor/firmware/a730_zap.elf
 vendor/firmware/a730_zap.mbn
 vendor/firmware/a730_zap.mdt
 
-# Graphics (Vulkan) - from PDX257 ELBE-1.1.0-REL-260522-1202
-vendor/lib64/hw/vulkan.adreno.so|45a1ca85d825f2ca559b4dfdf068f2125459d199|c338b642bec1f3f8cde50246231d155c7a7a51ac
+# Graphics (Vulkan) - from PDX268 ELBE2-1.1.0-REL-260915-1703
+vendor/lib64/hw/vulkan.adreno.so|977aa3028dbbb67f2c15ccb5574e6ed11559df9c|c4b27e8bf97aa8b7fe8ba76ef1e426532420ef46
 
 # Hotword Enrollment - from diting OS3.0.7.0.VLFMIXM
 product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk|194bbcc27ebad3952294fc3617b2a23db92e767a
@@ -1351,9 +1351,9 @@ vendor/etc/media_codecs_ukee.xml|2a98209e4853ae1c27a56f7d864e4ab56df95787|d9673a
 vendor/etc/media_profiles_ukee.xml|19060660b7111f6cb1b07cd390c894dc9610fa57
 vendor/etc/media_ukee/video_system_specs.json|f6f871afe5ba9f4b1f8dfd74a861c482eed5b520|6b9335ae08cf375bbe7579984651f1474bcbd51c
 
-# Media - from PDX257 ELBE-1.1.0-REL-260522-1202
-system_ext/lib64/libmmosal.so|d084d8dd2c1727f3c528949ac8cdc4520b39f437
-system_ext/lib64/libmmparser_lite.so|ef94ae07ad3a8484540a55d6aad9dd7b3bd4b060
+# Media - from PDX268 ELBE2-1.1.0-REL-260915-1703
+system_ext/lib64/libmmosal.so|652aa00e3df35ec56fdd78b02c826bd2ba18f606
+system_ext/lib64/libmmparser_lite.so|ed2d79c30335a767173f450b1d9d87f93a90e54a
 vendor/bin/hw/vendor.qti.media.c2@1.0-service|9cf67c2848ab982513e37bf2921f2427a34a8b43|7fedba0e96eaf76bbdcf4cd94e06d64d645f7851
 vendor/bin/hw/vendor.qti.media.c2audio@1.0-service|246304734c5d93f3310e16a3a278145fc3d70d4d|ecb25ef67ebc12a7fa40a973513de02324833969
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc|542d2ae2a92ee21dbb63716ff49392e8e6e433f4
@@ -1369,7 +1369,7 @@ vendor/lib64/libqc2audio_base.so|4ce18463374e4a37142a2078015aef4eaa5eeaa1
 vendor/lib64/libqc2audio_basecodec.so|c6aba2fa164168cbc093f8f478282c5d9d84efa2
 vendor/lib64/libqc2audio_core.so|49e9aa7fcb9bd55a833b8a6233894c272c2215bc
 vendor/lib64/libqc2audio_hooks.so|0cebae75f5fbf125a1d5ea19b45c4a89fdbafaae
-vendor/lib64/libqc2audio_hwaudiocodec.so|53a5612cb0b66713c59504c559cda61186073e24
+vendor/lib64/libqc2audio_hwaudiocodec.so|ae641e7508b74d975516691fed3dd9c85025ca0a
 vendor/lib64/libqc2audio_platform.so|58d8155ebbb60672477f9312d5394c6d8cb3bccd
 vendor/lib64/libqc2audio_swaudiocodec.so|651efe23aed9a50ec3523f89f6a9de8de5246d15
 vendor/lib64/libqc2audio_utils.so|0116f6298e84bb9ee5712cec8ca3fbce7b386085
@@ -1504,7 +1504,7 @@ vendor/lib64/libqmi_encdec.so|7be845644af555af394f3dcd4021064cbe12f001
 vendor/lib64/libqmi_legacy.so|9af914227a980328a8c042ecddf7c11c7cffe163
 vendor/lib64/libqmiservices.so|875d72ce1386c279b47a847ee5171e6b644127c3
 
-# QSPM - from PDX257 ELBE-1.1.0-REL-260522-1202
+# QSPM - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/vendor.qti.qspmhal-service|6997db60bccd14cadef6d1bb68d22f280dc7d427
 vendor/etc/init/vendor.qti.qspmhal-service.rc|b9fd698739169d1485f437c437d2b83548670f5a
 vendor/etc/seccomp_policy/qspm.policy|87f5c78589f9efabee61683942a5b63ffeb5f22e
@@ -1757,7 +1757,7 @@ vendor/lib64/vendor.qti.ims.rcsuce@1.2.so|77c00b44571254d48e01ed8fa71a5bf6e176d2
 vendor/lib64/vendor.qti.imsrtpservice@3.0-service-Impl.so|4ee122d273adb5f6cec0db108d9a8068b3ff48fb
 vendor/lib64/vendor.qti.imsrtpservice@3.0.so;MODULE_SUFFIX=_vendor|d0c6af735416f43fb26d4e7de5471e9bef64a539
 
-# SDSP - from PDX257 ELBE-1.1.0-REL-260522-1202
+# SDSP - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/sscrpcd|b11e792503ec30b0cc64cd752b78ce211d1f323d
 vendor/etc/init/vendor.sensors.sscrpcd.rc|df52901f1ad0fbc97d6070e28896a6be40154814
 vendor/lib64/libsdsprpc.so|f7b35ea78045cc2b864a60fdd0c368b41faec930
@@ -2000,7 +2000,7 @@ system_ext/priv-app/WfdService/WfdService.apk|7d7e4ce1ec07338f1d2abf39035a8f4471
 vendor/lib64/hw/vendor.qti.hardware.wifidisplaysession@1.0-impl.so|bbebf9272b2be71d23898b50bb3842db425f17ab
 vendor/lib64/libmm-hdcpmgr.so|cc01545cb020a8eb776bb72443c85f576da12380
 
-# WiFi Display (vendor) - from PDX257 ELBE-1.1.0-REL-260522-1202
+# WiFi Display (vendor) - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/wifidisplayhalservice|cf66fd4986c28bc807156cc7c3e1a9a2cced2210
 vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc|576ce4393b7746b77a230745aa9e9ee3bd31b17d
 vendor/etc/seccomp_policy/wifidisplayhalservice.policy|8dab178486acf4dc5453ad0eddd43af06002fec4
