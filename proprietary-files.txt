@@ -1131,10 +1131,10 @@ vendor/lib64/vendor.display.postproc@1.0.so|32b701eaa002560c6f44dc439161d982a1e9
 
 # Display SDM - from ingot-user 14 UKQ1.240227.165 release-keys
 vendor/etc/display/DPU8__.xml|2360038d60e9dff36d7f14a59a25da74bac1abe4|959399651711302788debc5fbf2ac9ea814e6b68
-vendor/etc/display/advanced_sf_offsets.xml|29b6b0554d6393a8be90f52fce010946abd38d52
 vendor/etc/display/thermallevel_to_fps.xml|bc38035c8f41308fc25cc30969fbbf16ab86c43f
 
 # Display SDM - from PDX268 ELBE2-1.1.0-REL-260915-1703
+vendor/etc/display/advanced_sf_offsets.xml|e94f0fb900828d102792b35dd426d085d9368342
 vendor/lib64/libdisplayqos.so|efd8df7eb08e496a474e9cc10e7fe68a3176880d|f343cea67a30e7417e26d6e7048ca5bcf1c0e839
 vendor/lib64/libdisplayskuutils.so|c1fa7912f6b45ad24a7cd15a65d96b2f2c9bbe27
 vendor/lib64/libintervmipc.so|d19fa046b1415149c6d030af348716a8a7312b3c
