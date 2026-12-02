@@ -14,6 +14,14 @@ cc_library_shared {
 }
 
 cc_library_shared {
+    name: "libhdrdynamic_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["hdrdynamic_abi.c"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
+
+cc_library_shared {
     name: "libsnpe_cxxabi_shim",
     vendor: true,
     compile_multilib: "64",

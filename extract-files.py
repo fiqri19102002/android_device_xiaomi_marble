@@ -79,6 +79,24 @@ def rename_snpe_cxxabi_symbols(ctx, file, file_path, *args, **kwargs):
         os.unlink(name_map.name)
 
 
+def rename_hdrdynamic_rev_symbol(ctx, file, file_path, *args, **kwargs):
+    with tempfile.NamedTemporaryFile('w', delete=False) as name_map:
+        name_map.write(
+            'get_revision_hdrdynamic '
+            'get_revision_hdrdynamic_ori\n'
+        )
+
+    try:
+        run_cmd([
+            patchelf_version_path_map[DEFAULT_PATCHELF_VERSION],
+            '--rename-dynamic-symbols',
+            name_map.name,
+            file_path,
+        ])
+    finally:
+        os.unlink(name_map.name)
+
+
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -193,6 +211,9 @@ blob_fixups: blob_fixups_user_type = {
         rb'\[%s\] openat: %s xiaomi_sysfs_fd,failed:\[fingerdown\]',
         b'[%s] openat: xiaomi_sysfs_fd,failed:[fingerdown]\x00\x00\x00',
     ),
+    'vendor/lib64/libhdrdynamic.so': blob_fixup()
+        .call(rename_hdrdynamic_rev_symbol, need_tmp_dir=False)
+        .add_needed('libhdrdynamic_shim.so'),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .replace_needed(
             'android.hardware.graphics.common-V5-ndk.so',

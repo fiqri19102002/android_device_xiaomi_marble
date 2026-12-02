@@ -1097,7 +1097,7 @@ vendor/lib64/libhdr_stub.so|abd6e114d700359075ed25bfd36ef5efb42f8e15
 vendor/lib64/libhdr_tm.so|f646ac9a8902bde6607bdeb486d6eb4c681f8793
 
 # Display HDR dynamic - from diting OS3.0.7.0.VLFMIXM
-vendor/lib64/libhdrdynamic.so|48b912d98089807b49d451163651dcb658008475
+vendor/lib64/libhdrdynamic.so|48b912d98089807b49d451163651dcb658008475|c1e7003eaf0ba88d58237141491a3355f166bca0
 vendor/lib64/libhdrdynamicootf.so|857a8d1908524590f0de56bf2e1ba1e287272e6c
 
 # Display HWC - from ingot-user 14 UKQ1.240227.165 release-keys
