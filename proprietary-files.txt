@@ -118,7 +118,6 @@ vendor/lib64/libadm.so|01dd47a5781d510404626a4b7b7447916ef0f82f
 vendor/lib64/libaudio_log_utils.so|1d75484064a6d1afaa4bf5d435342d8a04c7d471
 vendor/lib64/liblistensoundmodelaidl.so|50503c39fc351f9ad66ba68c54de59a30642339c
 vendor/lib64/libmcs.so|d0ee6b44f2621d0be7b5c63173348cdbc68d92dc
-vendor/lib64/libpal_net_if.so|68613cea56dc04aaf260b2c2f3489aec15fac214
 vendor/lib64/libqtigefar.so|c36c9aa952d6909d90bbbcc6df3493b9068c55fa
 vendor/lib64/vendor.qti.hardware.ListenSoundModelAidl-V1-ndk.so|fd33609cc0b001db44e0b0f21e310497e95e4e98
 
@@ -1239,44 +1238,43 @@ vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti|474d81249f788ce85c9a54
 vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc|1b8d5f58fe0a57906acf72b862c16a2521daa97b
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so|65466b5646a6971bdbc4ca6163b9ee05bd7bd960
 
-# GNSS - from ingot-user 14 UKQ1.240227.165 release-keys
-vendor/bin/edgnss-daemon|11e295ebe350de7312a2ab97f25ccbbae48ed8a4
-vendor/bin/loc_launcher|dbc5addc025360fd04dec5b024d476514a6f613f
-vendor/bin/lowi-server|0a8998f8190c282a14fed9e33691b54a2dc6d3e9
-vendor/bin/mlid|ab9291752d37ae8165cb78a6a635d48f7a668c70
-vendor/bin/xtra-daemon|e4a632e4b1b6ac75e1921bcd0a17fd0450ccf906
-vendor/etc/init/loc-launcher.rc|2942e599cec7c3491aa170bf9606713ce3d07689
-vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml|6a7f041e23b7ccbd039110260e8e7e2cfb2d7d3c
-vendor/lib64/libcdfw.so|de2c1c446f9242ffba7e66c4bbdd3110dd50b5de
-vendor/lib64/libcdfw_remote_api.so|ac13abd3be1a3056f4ec99875a86658af7869962
-vendor/lib64/libdataitems.so|633c823b52a6d8a9ab55e1c1f15bd306f1f360f1
-vendor/lib64/libgnsspps.so|116b1fc9248224db110fcba98ab354cd2f0d5e04
-vendor/lib64/libizat_client_api.so|fd7e9a0539b361d5eba7aae731cf5d2f96ef5004
-vendor/lib64/libizat_core.so|afb3abf7376dc50bc20b46256fba78790aa30040
-vendor/lib64/liblbs_core.so|9bd5e4f1de01908bf7103ce99f42b2032900bc6e
-vendor/lib64/libloc_api_v02.so|94eb87d0e14cd2fd9b415869947228b5ba690334
-vendor/lib64/libloc_api_wds.so|22b6b2839ea5829b31e5161050c3f1a8f4355ec5
-vendor/lib64/libloc_base_util.so|5b08c913202f5526fa081b5e0d7c104b4833c5bb
-vendor/lib64/libloc_eng_hub.so|631a83f7c30ec61f9b64b123edab7cd0dcdb60de
-vendor/lib64/libloc_mq_client.so|c937e1b74b99511ffa645f7f5f977d06bd35a5cf
-vendor/lib64/libloc_qwes_iface.so|8ce302dd3fea6752d9ae2ee502f2f400ee8073f6
-vendor/lib64/libloc_ril_client.so|f9cabc22401f13aec975bdae0609fc10fca01807
-vendor/lib64/libloc_socket.so|ac5dc3576077ec04c3cce70b881e51e8a90f2841
-vendor/lib64/libloc_util.so|0a50bf3835e7e3b6ed04db1735cd364d08abe36b
-vendor/lib64/liblocationservice.so|d6b296541b9bd0c57a4098f82e3b3bc461bcc7f3
-vendor/lib64/liblocationservice_glue.so|d2620e7fd5870011c7380c8a559f6c04b20676ee
-vendor/lib64/liblocdiagiface.so|d7f1a5e5fc50fc60b1d07bebab3532f97b788118
-vendor/lib64/liblowi_client.so|65ed08928d01224d9d69e4520260c730b0f91eb3
-vendor/lib64/liblowi_common.so|85283ad9594dffd5c34741ebfd680ac154bd8b84
-vendor/lib64/liblowi_wifihal.so|f348c1a940e43a053dc18f46290c57e748935b0f
-vendor/lib64/libqppe.so|6cd36b618b3e50378f347316fcd11dffd0e4866e
-vendor/lib64/libsynergy_loc_api.so|884a2bd9cd9c0331c8c0cdb672b68257482c06b2
-vendor/lib64/libsys_info_cache.so|99b7796e09317215c4c8fd61359c2ceebcbe4dfe
-vendor/lib64/libxtadapter.so|b70420f4e67f3f8af91f7c2712dccce67f7f280f
+# GNSS - from PDX268 ELBE2-1.1.0-REL-260915-1703
+vendor/bin/edgnss-daemon|197c9360aea41e55094a366687dd3c55eed23cd2
+vendor/bin/loc_launcher|57606c6e85895b4c29c1339494cfb9774ef3ee17
+vendor/bin/lowi-server|c7d84a803b3ef5506b2122e0168b0e118328fb0b
+vendor/bin/mlid|6a65eb991baa86db6afdc1b643eb0fd93c0a9810
+vendor/bin/xtra-daemon|6f8a3ce98c0866db7afe048e6b55412adba41cf5
+vendor/etc/init/loc-launcher.rc|b1422d7deab218570019887dcac97d175f401cea
+vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml|b19bb4f351621af9c9eeb1e74ac5ab5b3787372e
+vendor/lib64/libcdfw.so|491ae4380a373b0e287f0b85e02a6e9364cee9dc
+vendor/lib64/libcdfw_remote_api.so|572e8f893edee694211aa809bf2300d68dafef60
+vendor/lib64/libdataitems.so|4f358fa734c1d9d93717b98ea60aeb119344600b
+vendor/lib64/libgnsspps.so|06dd715f6242eaf722a281b699513d4287a30c43
+vendor/lib64/libizat_client_api.so|a690cc6e524e52273d183cb4b1cc06799ce83aef
+vendor/lib64/libizat_core.so|6d332983b74cee8f88758786d5210b38f81fff6d
+vendor/lib64/liblbs_core.so|3fbd54496f00d0bb594af02695484c41895ce887
+vendor/lib64/libloc_api_v02.so|3ff01f74c00f2f4783313b656e605c84ced1e9fe
+vendor/lib64/libloc_api_wds.so|35c82ef7da405fbd9b49d6ebd756b06691e01842
+vendor/lib64/libloc_base_util.so|0813397b0e6807167d74bc7f7f7dad3908cfe3f4
+vendor/lib64/libloc_eng_hub.so|30719f470342ba6c550942c73a8dec3be4ecfe3c
+vendor/lib64/libloc_mq_client.so|8370d08af0623353475e23498bce282650116ce2
+vendor/lib64/libloc_qwes_iface.so|b08de2042f35d1e86ed3220ae0ba6d19e557cf54
+vendor/lib64/libloc_socket.so|32ad790ff6e2bcecfeed3c2379eddad909b76249
+vendor/lib64/libloc_util.so|deda780313f20b65b38371965b7a700a00682398
+vendor/lib64/liblocationservice.so|f6d5cc33a16fed61f145089bf92f0735fd8e62df
+vendor/lib64/liblocationservice_glue.so|2d6d36385019d332968f106820549a7c29852d4c
+vendor/lib64/liblocdiagiface.so|af8f1958481ea9b31dbe773f3fda20e838b35be6
+vendor/lib64/liblowi_client.so|7a65fd78e743e939f65683cc955ee4e9356fb95d
+vendor/lib64/liblowi_common.so|56b7a06fd55861a913205fea5ea76f35fef798fc
+vendor/lib64/liblowi_wifihal.so|abaa3d420ce22eaf8f47f207373966c04ab14ae5
+vendor/lib64/libpal_net_if.so|68613cea56dc04aaf260b2c2f3489aec15fac214
+vendor/lib64/libsynergy_loc_api.so|46ab3edfdef1a5faaa6b4513b2837b5f685270fd
+vendor/lib64/libsys_info_cache.so|19ee23262863149653c64e3a4e48099aac66756a
+vendor/lib64/libwifiobserver.so|91648e3fdb0a73fc11f63bb49bb2209f0ca1f902
+vendor/lib64/libxtadapter.so|2a9117f1c7cf681f000a6e027a50e54a12689a28
 vendor/lib64/qcril_client.so|767e792212f844fe4da003bc515980fcd77e41b2
-vendor/lib64/vendor.qti.gnss-V3-ndk.so|76c929bab907bb879b27bdcc876863071d10aa29
-vendor/lib64/vendor.qti.gnss-V5-ndk.so|4854ea8bf89c800f72ee9d7d25fc94c61d2bff4f
-vendor/lib64/vendor.qti.gnss-service.so|f27f0dbdd9f638ea9207ad05933b1c42e7e6a922
+vendor/lib64/vendor.qti.gnss-V7-ndk.so|a0feaf4ce9ca8f3cd0759feaa5fc460a821d0241
+vendor/lib64/vendor.qti.gnss-service.so|6123801fad8a9b985871dbd8ffed76ee9a3d0109
 
 # Graphics (Adreno) - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/lib64/egl/eglSubDriverAndroid.so|3259cef7915c9ca5cb3ae8ee394aef342da52ebd
@@ -1443,30 +1441,31 @@ vendor/etc/init/vendor.qti.hardware.alarm@1.0-service.rc|a03a9a1c818595b19272ea6
 vendor/lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so|6480905dcc9c81a299af0e4398d182ba857a2d79
 vendor/lib64/vendor.qti.hardware.alarm@1.0.so|f8223f5bd1089e5b39606d32685c99ae232927e3
 
-# QCC - from ingot-user 14 UKQ1.240227.165 release-keys
-system_ext/app/QCC/QCC.apk|d3cbc08cb41bb36ff705109c4c49eba6083a5807
-system_ext/bin/qccsyshal@1.2-service|1d3fa5feff11e463204d31927cfb659f707989e1
-system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc|7279d09cf4d6f594dbab5c288ec16101bd668a95
+# QCC - from PDX268 ELBE2-1.1.0-REL-260915-1703
+system_ext/app/QCC/QCC.apk|528fb0d9d846ca786d04af3c2bbae263f44497e5
+system_ext/bin/qccsyshal_aidl-service|3dfb500092aeb765caa4e7a8b30b153abbe0aba6
+system_ext/etc/init/vendor.qti.qccsyshal_aidl-service.rc|b4bd17274eb90f3754bde0a3fa2abe35d276cce7
 system_ext/etc/permissions/com.qti.qcc.vendor_qcc.xml|84fdcd93d53a1b399b9aa765095d47cdb0d872df
-system_ext/lib64/libqcc.so|a9dbbaebc96295adb9f996268d540170e0ab9f25
-system_ext/lib64/libqcc_file_agent_sys.so|594caf0a2fba843dd34c87a7e4775cc1c25bc93a
-system_ext/lib64/libqccdme.so|c05eb3ae79142a0d7bef3664028560a257872c8d
-system_ext/lib64/libqccfileservice.so|8f46735705105dcd1237f45e311378512a844b4e
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so|196bce8c481180705cc04074af4fd8362f15f6d9
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so|cb060471bccda79a173bd26f58aea0e7162d65eb
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so|9663f4512a1e33956a9a348ac19b139ddfe02ee6|f4852b7274b4dad270b10c0114af6c5fc8a85be8
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so|db1ea124c0f42fcc1a814d69308d4f9522012e1b
-system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so|15a47e8d6f3746e3cb3baa91577f206a1089edd5
-system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so|ffccfde321f48e390c5af8d546e1c7cdf23f9152
-vendor/bin/qcc-trd|146a8d4ba56aebee8056f988159358943dc148c9|698da506a789666d3e0fde9bbd7f8af90c246844
-vendor/etc/init/init.qdmastats.rc|d7ddb87faaedd900f1756064fe756d50efed7ca9
-vendor/lib64/hw/vendor.qti.hardware.qccvndhal@1.0-impl.so|459d506b20124520f5d650a7b30c9a490514a878
-vendor/lib64/libgrpc++_unsecure.so:vendor/lib64/libgrpc++_unsecure_prebuilt.so;FIX_SONAME|e0363df07498ac7f3beb9e6f017d79e2bbc53c9c|deef616f1a0fb091dbd553d807c097a7989f49fd
-vendor/lib64/libqcc_file_agent.so|2062da8684a791c3c8afe57f8be3d2b010337a8a
-vendor/lib64/vendor.qti.hardware.qccsyshal@1.0.so;MODULE_SUFFIX=_vendor|ef866bab2186db1b2c09477e36fef20945fa671e
-vendor/lib64/vendor.qti.hardware.qccsyshal@1.1.so;MODULE_SUFFIX=_vendor|0677ebfe099cdaa6c3776d0bd5318044a4220918
-vendor/lib64/vendor.qti.hardware.qccvndhal@1.0-halimpl.so|304ce0a1571f218ba16d0812221e4b2fae52a6d9
-vendor/lib64/vendor.qti.hardware.qccvndhal@1.0.so;MODULE_SUFFIX=_vendor|bfddf0a295b391bc1ed7961d547e9b56e3aa1b9c
+system_ext/etc/vintf/manifest/vendor.qti.qccsyshal_aidl-service.xml|fd32dfed74549148e553e174e34dfa6ffe53e319
+system_ext/lib64/libqcc.so|e75312a2745499ca2c5bb6f6e3281ad458d392df
+system_ext/lib64/libqcc_file_agent_sys.so|eccee80c74efb10bc1680a1c397cdea683e87471
+system_ext/lib64/libqccdme.so|8bd4aa52e0065b660c2e950a80f99eb642eb6210
+system_ext/lib64/libqccfileservice.so|0af84ff74d2b8364ea9ee9898311931f683becc0
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so|69f1adef16038b43670dba42f441b8fb8b7289c8
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so|309106b7b0651a27433c7d804c4250883bd8080c
+system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so|15276b427610ed8fc9dacc2942e8d6ebac02e0e0
+system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so|afecab8dc5fc6c4476ef140a40e25204ea1b4d73
+system_ext/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so|bb1354984700168a5352bfbd205cf32df66843bc
+system_ext/lib64/vendor.qti.qccsyshal_aidl-halimpl.so|3eb598462fe677237a281441097658772efaa922
+system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so|ad21063f1527167052d3cb56e3d1641ebf6f3288
+vendor/bin/qcc-vendor|87ec1e3600b981a0de0da4e9acbe2fcc8844a853
+vendor/etc/init/init.qccvendor.rc|aadd859671ffbf0806112f694b6a8d8aa8e8df59
+vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml|d92ff9bea5a3803104272924440bfe98fa4a4a9f
+vendor/lib64/libqcc_file_agent.so|162b9f5dc42e28eda564863ea884070ae9c96d50
+vendor/lib64/libqcc_sdk.so|aae033ba18fe87e75160c254e139a3bd5b2aa1e0
+vendor/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor|e3af2a464bee0f42ca5271bf21772800c84a2cb7
+vendor/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor|b0fe244e38842d33722d5a6db530fb206c338fba
+vendor/lib64/vendor.qti.qccvndhal_aidl-halimpl.so|5b5009d98926b44e81b496d8e31ff96bf2e0dcb9
 
 # QCOM system daemon - from diting OS3.0.7.0.VLFMIXM
 vendor/bin/qcom-system-daemon|a4c809595f4172737eab6c1b37dee7a1b1ff84d6
