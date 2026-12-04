@@ -1272,7 +1272,6 @@ vendor/lib64/libsynergy_loc_api.so|46ab3edfdef1a5faaa6b4513b2837b5f685270fd
 vendor/lib64/libsys_info_cache.so|19ee23262863149653c64e3a4e48099aac66756a
 vendor/lib64/libwifiobserver.so|91648e3fdb0a73fc11f63bb49bb2209f0ca1f902
 vendor/lib64/libxtadapter.so|2a9117f1c7cf681f000a6e027a50e54a12689a28
-vendor/lib64/qcril_client.so|767e792212f844fe4da003bc515980fcd77e41b2
 vendor/lib64/vendor.qti.gnss-V7-ndk.so|a0feaf4ce9ca8f3cd0759feaa5fc460a821d0241
 vendor/lib64/vendor.qti.gnss-service.so|6123801fad8a9b985871dbd8ffed76ee9a3d0109
 
@@ -1687,6 +1686,7 @@ vendor/lib64/libril-qc-radioconfig.so|0c813744ab9a5ee6017ee1f163b3d8d32b9db3e6
 vendor/lib64/librilqmimiscservices.so|8a8d17a01e31cb156f3fd514e95b92f6946f98a2
 vendor/lib64/libsystem_health_mon.so|24378786d285b329d5570c09116061555d89cddf
 vendor/lib64/libxiaomi_qcril.so|a3efa57f8de7c05b7182aec7f98d48a539389ca7
+vendor/lib64/qcril_client.so|64e287eb2875bc30f1ec3ef04d1178b9e1302200
 vendor/lib64/qcrilInterfaces.so|64fdba960b40f5e66e192c7f3f2a331256d97254
 vendor/lib64/qcrilMarshal.so|ff72d3c2f5353174f9f6a9ccf335a29790a25cec
 vendor/lib64/qcrilNrQmiModule.so|11c534649d63f090a863575104f23a1607996be5
