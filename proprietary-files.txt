@@ -1996,10 +1996,6 @@ system_ext/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so|7b305149847620279
 system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk.so|b2f864d6ae621758bef6f4081af353e2e11e04d8
 system_ext/priv-app/WfdService/WfdService.apk|7d7e4ce1ec07338f1d2abf39035a8f44714a4a40
 
-# WiFi Display (vendor) - from diting OS3.0.7.0.VLFMIXM
-vendor/lib64/hw/vendor.qti.hardware.wifidisplaysession@1.0-impl.so|bbebf9272b2be71d23898b50bb3842db425f17ab
-vendor/lib64/libmm-hdcpmgr.so|cc01545cb020a8eb776bb72443c85f576da12380
-
 # WiFi Display (vendor) - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/wifidisplayhalservice|cf66fd4986c28bc807156cc7c3e1a9a2cced2210
 vendor/etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc|576ce4393b7746b77a230745aa9e9ee3bd31b17d
