@@ -28,6 +28,9 @@ static const uint32_t kSensorTypeAmbientlightRaw = 33171111;
 // Report lux and cct values
 static const uint32_t kNotifyTypeReportValue = 201;
 
+// Match the TCS3701 calibration sampling request
+static constexpr int32_t kSamplingPeriodUs = 50000;
+
 using android::hardware::Return;
 using android::hardware::Void;
 using android::hardware::sensors::V1_0::Event;
@@ -90,7 +93,7 @@ void RawLightNotifier::notify() {
             if (readInt(fd.get(), &value)) {
                 if (value == kPanelPowerOn) {
                     res = mQueue->enableSensor(mSensorHandle,
-                                               20000 /* sample period */,
+                                               kSamplingPeriodUs,
                                                0 /* latency */);
                     if (res != Result::OK) {
                         LOG(ERROR) << "failed to enable sensor";
