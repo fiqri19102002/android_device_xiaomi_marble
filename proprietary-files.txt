@@ -1347,7 +1347,7 @@ vendor/lib64/libqtikeymint.so|28514cdad1935be971f8dfb0fc6444d19ee26a69|3916f5b4f
 
 # Media - from diting OS3.0.7.0.VLFMIXM
 vendor/etc/media_codecs_performance_ukee.xml|ac1e940362824300d8b27463e2273ef044af8b30
-vendor/etc/media_codecs_ukee.xml|2a98209e4853ae1c27a56f7d864e4ab56df95787|d9673afaa68015f0078d61df70c06b6b218f9b64
+vendor/etc/media_codecs_ukee.xml|2a98209e4853ae1c27a56f7d864e4ab56df95787|afbb8769a0940e0af9b41cf8a06dd987a8ef02e1
 vendor/etc/media_profiles_ukee.xml|19060660b7111f6cb1b07cd390c894dc9610fa57
 vendor/etc/media_ukee/video_system_specs.json|f6f871afe5ba9f4b1f8dfd74a861c482eed5b520|6b9335ae08cf375bbe7579984651f1474bcbd51c
 
