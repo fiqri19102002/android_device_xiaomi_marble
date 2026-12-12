@@ -19,6 +19,9 @@
 static const std::string kPanelPowerState =
         "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/panel_power_state";
 
+static const std::string kPanelDbv =
+        "/sys/devices/platform/soc/soc:qcom,dsi-display-primary/dbv";
+
 // SDE_MODE_DPMS_ON
 static const int kPanelPowerOn = 0;
 
@@ -27,6 +30,9 @@ static const uint32_t kSensorTypeAmbientlightRaw = 33171111;
 
 // Report lux and cct values
 static const uint32_t kNotifyTypeReportValue = 201;
+
+// Report current display brightness value to SSC/SLPI
+static const uint32_t kNotifyTypeBrightness = 17;
 
 // Match the TCS3701 calibration sampling request
 static constexpr int32_t kSamplingPeriodUs = 50000;
@@ -53,6 +59,18 @@ class RawLightSensorCallback : public IEventQueueCallback {
         return Void();
     }
 };
+
+void sendBrightness(int dbv) {
+    _oem_msg msg{};
+    msg.notifyType = kNotifyTypeBrightness;
+    msg.value = dbv;
+    msg.notifyTypeFloat = msg.notifyType;
+    msg.unknown1 = 1;
+    msg.unknown2 = 5;
+    msg.sensorType = kSensorTypeAmbientlightRaw;
+
+    SscCalApiWrapper::getInstance().processMsg(&msg);
+}
 
 }  // namespace
 
@@ -81,14 +99,24 @@ void RawLightNotifier::notify() {
         return;
     }
 
-    struct pollfd powerStatePoll = {
-            .fd = fd.get(),
-            .events = POLLERR | POLLPRI,
-            .revents = POLLPRI,
+    android::base::unique_fd dbvFd(open(kPanelDbv.c_str(), O_RDONLY));
+    if (dbvFd.get() == -1) {
+        PLOG(WARNING) << "failed to open " << kPanelDbv;
+    }
+
+    struct pollfd pollfds[2] = {
+            {.fd = fd.get(), .events = POLLERR | POLLPRI, .revents = POLLPRI},
+            {.fd = dbvFd.get(), .events = POLLERR | POLLPRI, .revents = POLLPRI},
     };
 
     while (mActive) {
-        if (powerStatePoll.revents & (POLLERR | POLLPRI)) {
+        if (dbvFd.get() != -1 && (pollfds[1].revents & (POLLERR | POLLPRI))) {
+            int dbv;
+            if (readInt(dbvFd.get(), &dbv)) {
+                sendBrightness(dbv);
+            }
+        }
+        if (pollfds[0].revents & (POLLERR | POLLPRI)) {
             int value;
             if (readInt(fd.get(), &value)) {
                 if (value == kPanelPowerOn) {
@@ -107,8 +135,8 @@ void RawLightNotifier::notify() {
             }
         }
 
-        if (poll(&powerStatePoll, 1, 500) < 0) {
-            PLOG(ERROR) << "failed to poll " << kPanelPowerState;
+        if (poll(pollfds, 2, 500) < 0) {
+            PLOG(ERROR) << "failed to poll display sysfs nodes";
         }
     }
 }
