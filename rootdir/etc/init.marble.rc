@@ -84,6 +84,10 @@ on post-fs-data
     mkdir /mnt/vendor/persist/fpc 0770 system system
     mkdir /mnt/vendor/persist/goodix 0770 system system
 
+on late-init
+    # Allow Awinic AW882XX codec to request its firmware
+    write /sys/module/aw882xx_dlkm/parameters/cali_enabled 1
+
 on property:sys.boot_completed=1
     # Set thermal mode to mgame
     write /sys/devices/virtual/thermal/thermal_message/sconfig 20
