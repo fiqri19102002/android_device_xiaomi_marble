@@ -15,8 +15,8 @@
 #include <cstdlib>
 
 #include "SscCalApi.h"
+#include "notifiers/CwbLightNotifier.h"
 #include "notifiers/NonUiNotifier.h"
-#include "notifiers/RawLightNotifier.h"
 
 namespace {
 
@@ -53,8 +53,8 @@ int main() {
             android::base::GetBoolProperty("persist.vendor.debug.ssccalapi", false));
 
     std::vector<std::unique_ptr<SensorNotifier>> notifiers;
+    notifiers.push_back(std::make_unique<CwbLightNotifier>(manager));
     notifiers.push_back(std::make_unique<NonUiNotifier>(manager));
-    notifiers.push_back(std::make_unique<RawLightNotifier>(manager));
     for (const auto& notifier : notifiers) {
         notifier->activate();
     }

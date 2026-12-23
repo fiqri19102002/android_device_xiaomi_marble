@@ -11,6 +11,7 @@
 #include <optional>
 
 enum notify_t {
+    BRIGHTNESS = 17,
     REPORT_VALUE = 201,
 };
 
