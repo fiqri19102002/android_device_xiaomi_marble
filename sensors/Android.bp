@@ -6,7 +6,10 @@
 
 cc_library_headers {
     name: "marble_sensor_notifier_headers",
-    export_include_dirs: ["include"],
+    export_include_dirs: [
+        "include",
+        "udals",
+    ],
     vendor: true,
 }
 
@@ -21,6 +24,7 @@ cc_binary {
         "notifiers/NonUiNotifier.cpp",
         "notifiers/RawLightNotifier.cpp",
         "SensorNotifier.cpp",
+        "udals/UDalsStockModel.cpp",
         "utils/SensorNotifierUtils.cpp",
         "utils/SscCalApiWrapper.cpp",
     ],
@@ -28,6 +32,7 @@ cc_binary {
     shared_libs: [
         "libbase",
         "libhidlbase",
+        "libjsoncpp",
         "libutils",
         "android.frameworks.sensorservice@1.0",
     ],
@@ -36,4 +41,6 @@ cc_binary {
         "generated_kernel_headers",
         "marble_sensor_notifier_headers",
     ],
+
+    cflags: ["-ffp-contract=off"],
 }

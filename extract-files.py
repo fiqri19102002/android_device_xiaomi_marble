@@ -8,6 +8,7 @@ import os
 import tempfile
 
 from audio.dolby_acdb import dolby_speaker_tuning_fixup
+from sensors.udals.extract_model import fixup_model
 
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -157,6 +158,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('Param66', 'Param73'), # ddr5_camera_total_bw
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.xiaomi.v2.so'),
+    'vendor/etc/sensors/udals-model.json': blob_fixup().call(
+        fixup_model, need_tmp_dir=False
+    ),
     'vendor/lib64/hw/camera.qcom.so': blob_fixup()
         .add_needed('libcamximageformatutils_shim.so'),
     (
