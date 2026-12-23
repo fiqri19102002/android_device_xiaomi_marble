@@ -100,8 +100,8 @@ struct RawLightNotifier::Callback : public IEventQueueCallback {
 
 RawLightNotifier::RawLightNotifier(sp<ISensorManager> manager) : SensorNotifier(manager) {
     mCallback = new Callback();
-    mReady = initializeSensorQueue("xiaomi.sensor.ambientlight.raw", false, mCallback) ==
-             Result::OK;
+    mReady = initializeSensorQueue("xiaomi.sensor.ambientlight.factory",
+             false, mCallback) == Result::OK;
 }
 
 RawLightNotifier::~RawLightNotifier() {
