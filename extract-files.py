@@ -81,10 +81,6 @@ def rename_snpe_cxxabi_symbols(ctx, file, file_path, *args, **kwargs):
         os.unlink(name_map.name)
 
 
-def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
-    return f'{lib}_system' if partition in ['system', 'system_ext', 'product'] else None
-
-
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -95,30 +91,15 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.qccvndhal@1.0',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.diaghal@1.0',
-        'vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk',
         'com.qualcomm.qti.dpm.api@1.0',
     ): lib_fixup_vendor_suffix,
-    'libaudiofoundation': lib_fixup_system_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
     'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
         .add_needed('libgui_shim.so'),
-    'system_ext/lib64/libwfdavenhancements.so': blob_fixup()
-        .binary_regex_replace(b'\xe8\xc3\x40\xb9', b'\xe8\xc7\x40\xb9')
-        .binary_regex_replace(b'\xf4\xc3\x40\xb9', b'\xf4\xc7\x40\xb9'),
-    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-        .add_needed('libgui_shim.so')
-        .binary_regex_replace(b'\x00\x94\x80\x52', b'\x00\xa1\x80\x52'),
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V4-cpp.so',
-            'android.media.audio.common.types-V6-cpp.so',
-        ),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     (
@@ -225,11 +206,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libssccalapi@2.0.so': blob_fixup()
         .sig_replace('A0 7F 00 94', '1F 20 03 D5')
         .sig_replace('94 7F 00 94', '1F 20 03 D5'),
-    'vendor/lib64/libwfdmmsrc_proprietary.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V2-ndk.so',
-            'android.media.audio.common.types-V3-ndk.so',
-        ),
     (
         'vendor/lib64/libTrueSight.so',
         'vendor/lib64/libalLDC.so',
