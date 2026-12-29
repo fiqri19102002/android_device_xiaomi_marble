@@ -7,6 +7,8 @@
 import os
 import tempfile
 
+from audio.dolby_acdb import dolby_speaker_tuning_fixup
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -156,6 +158,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', ''),
     'vendor/etc/media_ukee/video_system_specs.json': blob_fixup()
         .regex_replace('.*"libqc2vppfilter.so"\n', ''),
+    'vendor/etc/acdbdata/ukee_mtp/Forte_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
     (
         'vendor/etc/camera/marble_enhance_motiontuning.xml',
         'vendor/etc/camera/marble_motiontuning.xml',
