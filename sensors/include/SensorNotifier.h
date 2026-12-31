@@ -7,7 +7,6 @@
 #pragma once
 
 #include <android/frameworks/sensorservice/1.0/ISensorManager.h>
-#include <atomic>
 #include <thread>
 
 using android::sp;
@@ -30,7 +29,7 @@ class SensorNotifier {
 
     sp<IEventQueue> mQueue;
     int32_t mSensorHandle = -1;
-    std::atomic<bool> mActive{false};
+    bool mActive = false;
 
   private:
     sp<ISensorManager> mManager;
