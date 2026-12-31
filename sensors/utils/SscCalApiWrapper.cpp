@@ -10,10 +10,8 @@
 
 #include <android-base/logging.h>
 #include <dlfcn.h>
-#include <cerrno>
 
-SscCalApiWrapper::SscCalApiWrapper()
-    : mSscCalApiHandle(nullptr), process_msg(nullptr), init_current_sensors(nullptr) {
+SscCalApiWrapper::SscCalApiWrapper() {
     mSscCalApiHandle = dlopen("libssccalapi@2.0.so", RTLD_NOW);
     if (mSscCalApiHandle) {
         init_current_sensors =
@@ -32,7 +30,7 @@ SscCalApiWrapper::SscCalApiWrapper()
 }
 
 SscCalApiWrapper::~SscCalApiWrapper() {
-    if (mSscCalApiHandle) dlclose(mSscCalApiHandle);
+    dlclose(mSscCalApiHandle);
 }
 
 SscCalApiWrapper& SscCalApiWrapper::getInstance() {
@@ -47,12 +45,11 @@ void SscCalApiWrapper::initCurrentSensors(bool debug) {
     }
 }
 
-int SscCalApiWrapper::processMsg(_oem_msg* msg) {
+void SscCalApiWrapper::processMsg(_oem_msg* msg) {
     std::lock_guard lock(mMutex);
     if (process_msg != NULL) {
         LOG(DEBUG) << "sending oem_msg for sensor " << msg->sensorType
                    << " with type: " << msg->notifyType << " and value: " << msg->value;
-        return process_msg(msg);
+        process_msg(msg);
     }
-    return -ENODEV;
 }
