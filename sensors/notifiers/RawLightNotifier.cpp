@@ -25,9 +25,6 @@ static const int kPanelPowerOn = 0;
 // sensor: xiaomi.sensor.ambientlight.raw
 static const uint32_t kSensorTypeAmbientlightRaw = 33171111;
 
-// Report lux and cct values
-static const uint32_t kNotifyTypeReportValue = 201;
-
 using android::hardware::Return;
 using android::hardware::Void;
 using android::hardware::sensors::V1_0::Event;
@@ -38,7 +35,7 @@ class RawLightSensorCallback : public IEventQueueCallback {
   public:
     Return<void> onEvent(const Event& e) {
         _oem_msg msg;
-        msg.notifyType = kNotifyTypeReportValue;
+        msg.notifyType = REPORT_VALUE;
         msg.value = e.u.vec4.y;
         msg.notifyTypeFloat = msg.notifyType;
         msg.unknown1 = 2;
