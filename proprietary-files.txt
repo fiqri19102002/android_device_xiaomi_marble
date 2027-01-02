@@ -9,6 +9,7 @@ vendor/etc/acdbdata/nn_ns_models/fai__2.3.0_0.1__3.0.0_0.0__eai_1.36_enpu2_comp.
 vendor/etc/acdbdata/nn_ns_models/fai__2.7.20_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_ns_models/fai__2.7.2_0.0__3.0.0_0.0__eai_1.36_enpu2.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_1.36_enpu2.pmd
+vendor/etc/dolby/dax-default.xml:vendor/etc/acdbdata/dax-default.xml;EXTRACT_ONLY
 
 # ADSP - from PDX268 ELBE2-1.1.0-REL-260915-1703
 vendor/bin/adsprpcd|1d209eb778ea00b5224bece714bcb6ee1070fd7c
@@ -1546,7 +1547,7 @@ system_ext/framework/vendor.qti.ims.rcsuce-V1.0-java.jar|06b9dfe2c5c65199f3709d9
 system_ext/framework/vendor.qti.ims.rcsuce-V1.1-java.jar|40bd25d668607efb933fecd6265940d89f21057b
 system_ext/framework/vendor.qti.ims.rcsuce-V1.2-java.jar|04f0b4c1ce0bd7ef2fe2153289f5a752c7c1c7cf
 system_ext/framework/vendor.qti.ims.rcsuceaidlservice-V1-java.jar|26388f7cd876286822e536bb76b1277ef1dc76fa
-system_ext/lib64/lib-imsvideocodec.so|65e5a4fac0f16202b38837af9b95fe0b1e3b11d6
+system_ext/lib64/lib-imsvideocodec.so|65e5a4fac0f16202b38837af9b95fe0b1e3b11d6|1f524e9bf266a48a7df84c26b958a0ee2b83c95c
 system_ext/lib64/lib-imsvt.so|32fd182fe087a297395f1d6e1d90587a9b97d7c1
 system_ext/lib64/lib-imsvtextutils.so|acce4410add2b5088adab8f7b4e37e36e0c09105
 system_ext/lib64/lib-imsvtutils.so|8a1e06e3edf157b3cba2e608daf70ff0afa823d4
@@ -1796,6 +1797,9 @@ vendor/lib64/libssc.so|64df1654bed6c2821d91f382458e3ba821ef6b60|a08f04037c7c14ca
 vendor/lib64/sensors.ssc.so|d57c32f3e5de86effb2c71170254649b2344a88d
 vendor/lib64/sensors.touch.detect.so|5f4ec3b282ae19520ae56ef1fc8f44e8c04124d2
 vendor/lib64/vendor.qti.hardware.sensorscalibrate@1.0.so|3d32f0a0a49661d1ff34925b6815a3e040d5269e
+
+# Sensors - UDALS model - from marble OS3.0.4.0.VMRMIXM
+vendor/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so:vendor/etc/sensors/udals-model.json|4c126eaa40967309153822599be8727b516188d9|449d07b1bbae51bd2227495b7daed3fffd202f64
 
 # Sensors configs
 vendor/etc/sensors/config/lightSensorConfig.json
