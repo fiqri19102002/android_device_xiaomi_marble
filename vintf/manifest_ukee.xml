@@ -95,15 +95,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE
         <version>4</version>
         <fqname>IModule/bluetooth</fqname>
     </hal>
-    <!-- WFD HAL Service -->
-    <hal format="aidl" optional="true">
-        <name>vendor.qti.hardware.wifidisplaysession_aidl</name>
-        <version>1</version>
-        <fqname>IWifiDisplaySession/default</fqname>
-        <fqname>IWifiDisplaySessionVideoTrack/default</fqname>
-        <fqname>IWifiDisplaySessionAudioTrack/default</fqname>
-        <fqname>IWifiDisplaySessionImageTrack/default</fqname>
-    </hal>
     <hal format="hidl">
         <name>android.hardware.keymaster</name>
         <transport>hwbinder</transport>

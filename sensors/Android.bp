@@ -6,7 +6,10 @@
 
 cc_library_headers {
     name: "marble_sensor_notifier_headers",
-    export_include_dirs: ["include"],
+    export_include_dirs: [
+        "include",
+        "udals",
+    ],
     vendor: true,
 }
 
@@ -18,22 +21,35 @@ cc_binary {
 
     srcs: [
         "main.cpp",
+        "notifiers/CwbLightNotifier.cpp",
         "notifiers/NonUiNotifier.cpp",
-        "notifiers/RawLightNotifier.cpp",
         "SensorNotifier.cpp",
+        "udals/CwbClient.cpp",
+        "udals/UDalsBleedCompensator.cpp",
+        "udals/UDalsStockModel.cpp",
         "utils/SensorNotifierUtils.cpp",
         "utils/SscCalApiWrapper.cpp",
     ],
 
     shared_libs: [
-        "libbase",
-        "libhidlbase",
-        "libutils",
         "android.frameworks.sensorservice@1.0",
+        "android.hardware.common-V2-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libhidlbase",
+        "libjsoncpp",
+        "libnativewindow",
+        "libutils",
+        "vendor.qti.hardware.display.config-V5-ndk",
     ],
+
+    static_libs: ["libaidlcommonsupport"],
 
     header_libs: [
         "generated_kernel_headers",
         "marble_sensor_notifier_headers",
     ],
+
+    cflags: ["-ffp-contract=off"],
 }

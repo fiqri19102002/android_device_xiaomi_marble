@@ -7,6 +7,9 @@
 import os
 import tempfile
 
+from audio.dolby_acdb import dolby_speaker_tuning_fixup
+from sensors.udals.extract_model import fixup_model
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -79,10 +82,6 @@ def rename_snpe_cxxabi_symbols(ctx, file, file_path, *args, **kwargs):
         os.unlink(name_map.name)
 
 
-def lib_fixup_system_suffix(lib: str, partition: str, *args, **kwargs):
-    return f'{lib}_system' if partition in ['system', 'system_ext', 'product'] else None
-
-
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
@@ -93,28 +92,15 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.qccvndhal@1.0',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.diaghal@1.0',
-        'vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk',
         'com.qualcomm.qti.dpm.api@1.0',
     ): lib_fixup_vendor_suffix,
-    'libaudiofoundation': lib_fixup_system_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'system/framework/WfdCommon.jar': blob_fixup()
-        .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/etc/seccomp_policy/tcmd.policy': blob_fixup()
         .add_line_if_missing('lseek: 1'),
-    'system_ext/lib64/libwfdavenhancements.so': blob_fixup()
-        .binary_regex_replace(b'\xe8\xc3\x40\xb9', b'\xe8\xc7\x40\xb9')
-        .binary_regex_replace(b'\xf4\xc3\x40\xb9', b'\xf4\xc7\x40\xb9'),
-    'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-        .add_needed('libgui_shim.so')
-        .binary_regex_replace(b'\x00\x94\x80\x52', b'\x00\xa1\x80\x52'),
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V4-cpp.so',
-            'android.media.audio.common.types-V6-cpp.so',
-        ),
+    'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
+        .add_needed('libgui_shim.so'),
     'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
         .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     (
@@ -156,6 +142,7 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('.+media_codecs_(google_audio|google_c2|google_telephony|vendor_audio).+\n', ''),
     'vendor/etc/media_ukee/video_system_specs.json': blob_fixup()
         .regex_replace('.*"libqc2vppfilter.so"\n', ''),
+    'vendor/etc/acdbdata/ukee_mtp/Forte_acdb_cal.acdb': dolby_speaker_tuning_fixup(),
     (
         'vendor/etc/camera/marble_enhance_motiontuning.xml',
         'vendor/etc/camera/marble_motiontuning.xml',
@@ -171,6 +158,9 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('Param66', 'Param73'), # ddr5_camera_total_bw
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.xiaomi.v2.so'),
+    'vendor/etc/sensors/udals-model.json': blob_fixup().call(
+        fixup_model, need_tmp_dir=False
+    ),
     'vendor/lib64/hw/camera.qcom.so': blob_fixup()
         .add_needed('libcamximageformatutils_shim.so'),
     (
@@ -220,11 +210,6 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libssccalapi@2.0.so': blob_fixup()
         .sig_replace('A0 7F 00 94', '1F 20 03 D5')
         .sig_replace('94 7F 00 94', '1F 20 03 D5'),
-    'vendor/lib64/libwfdmmsrc_proprietary.so': blob_fixup()
-        .replace_needed(
-            'android.media.audio.common.types-V2-ndk.so',
-            'android.media.audio.common.types-V3-ndk.so',
-        ),
     (
         'vendor/lib64/libTrueSight.so',
         'vendor/lib64/libalLDC.so',

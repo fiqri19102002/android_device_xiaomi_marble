@@ -8,32 +8,58 @@
 
 #include <android-base/logging.h>
 #include <android-base/properties.h>
+#include <hidl/HidlSupport.h>
+#include <hidl/HidlTransportSupport.h>
+#include <unistd.h>
+
+#include <cstdlib>
 
 #include "SscCalApi.h"
+#include "notifiers/CwbLightNotifier.h"
 #include "notifiers/NonUiNotifier.h"
-#include "notifiers/RawLightNotifier.h"
+
+namespace {
+
+struct SensorManagerDeathRecipient : public android::hardware::hidl_death_recipient {
+    void serviceDied(uint64_t /*cookie*/,
+                     const android::wp<android::hidl::base::V1_0::IBase>& /*who*/) override {
+        LOG(ERROR) << "ISensorManager died, exiting for restart";
+        _exit(EXIT_FAILURE);
+    }
+};
+
+}  // namespace
 
 int main() {
+    android::hardware::configureRpcThreadpool(4, true /* callerWillJoin */);
+
     sp<ISensorManager> manager = ISensorManager::getService();
     if (manager == nullptr) {
         LOG(ERROR) << "failed to get ISensorManager";
         return EXIT_FAILURE;
     }
 
+    sp<SensorManagerDeathRecipient> deathRecipient = new SensorManagerDeathRecipient();
+    auto linkRes = manager->linkToDeath(deathRecipient, 0 /* cookie */);
+    if (linkRes.isDeadObject()) {
+        LOG(ERROR) << "ISensorManager died during startup, exiting for restart";
+        return EXIT_FAILURE;
+    }
+    if (!linkRes.isOk() || !static_cast<bool>(linkRes)) {
+        LOG(WARNING) << "failed to linkToDeath on ISensorManager";
+    }
+
     SscCalApiWrapper::getInstance().initCurrentSensors(
             android::base::GetBoolProperty("persist.vendor.debug.ssccalapi", false));
 
     std::vector<std::unique_ptr<SensorNotifier>> notifiers;
+    notifiers.push_back(std::make_unique<CwbLightNotifier>(manager));
     notifiers.push_back(std::make_unique<NonUiNotifier>(manager));
-    notifiers.push_back(std::make_unique<RawLightNotifier>(manager));
     for (const auto& notifier : notifiers) {
         notifier->activate();
     }
 
-    while (true) {
-        // Sleep to keep the notifiers alive
-        std::this_thread::sleep_for(std::chrono::seconds(10));
-    }
+    android::hardware::joinRpcThreadpool();
 
     // Should never reach this
     return EXIT_SUCCESS;
